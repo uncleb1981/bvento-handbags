@@ -14,7 +14,7 @@
 <meta property="og:title" content="bvento — Italian Leather Handbags in Bentonville">
 <meta property="og:description" content="A small, hand-picked selection of Italian-made leather and suede handbags, available now. See them in Bentonville, Arkansas.">
 <meta property="og:url" content="https://bvento.com/">
-<meta property="og:image" content="https://bvento.com/images/hero-bag.jpg">
+<meta property="og:image" content="https://bvento.com/images/hero-model.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -346,44 +346,46 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
+    --paper: #FBFBF7;
     --cream: #F6F3EC;
-    --cream-deep: #EDE7DA;
-    --ink: #14171F;
-    --ink-soft: #5B5E66;
-    --rule: #DCD5C6;
-    --accent: #B3431E;
+    --ink: #0E0E0E;
+    --ink-soft: #6B6B68;
+    --rule: #E3E1DB;
+    --accent: #0E0E0E;
+    --greige: #BBBBB8;
     --serif: "Instrument Serif", Georgia, serif;
     --sans: "Inter", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
   img { display: block; max-width: 100%; }
   a { color: inherit; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
   /* Nav */
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(246,243,236,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(251,251,247,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .logo { font-family: var(--serif); font-style: italic; font-size: 34px; line-height: 1; text-decoration: none; letter-spacing: -.01em; }
   .logo small { display: block; font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); margin-top: 2px; }
   nav ul { display: flex; gap: 28px; list-style: none; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
   nav ul a { text-decoration: none; color: var(--ink-soft); }
   nav ul a:hover { color: var(--ink); }
-  .nav-cta { display: none; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 9px 14px; background: var(--ink); color: var(--cream); white-space: nowrap; }
+  .topbar { background: var(--ink); color: #fff; text-align: center; font-size: 12px; letter-spacing: .04em; padding: 9px 16px; line-height: 1.4; }
+  .nav-cta { display: none; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 9px 14px; background: var(--ink); color: #fff; white-space: nowrap; }
 
-  /* Hero */
-  /* Hero: bag No. 01 sits across the bottom of the cream hero, with the copy above it. */
-  .hero { --bag-w: clamp(280px, calc((100svh - 600px) * 1.5), min(760px, 86vw)); position: relative; min-height: calc(100vh - 69px); min-height: calc(100svh - 69px); display: flex; align-items: center; text-align: center; background: var(--cream) url("images/hero-bag.jpg") no-repeat center bottom 24px / var(--bag-w) auto; padding: 72px 0 calc(var(--bag-w) * .667 + 40px); overflow: hidden; }
-  .hero .wrap { position: relative; z-index: 1; width: 100%; }
-  .hero .eyebrow { color: var(--accent); }
-  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 96px); line-height: .98; letter-spacing: -.02em; margin: 22px auto 22px; max-width: 14ch; }
-  .hero h1 em { color: var(--accent); }
-  .hero p { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 25px); line-height: 1.35; color: var(--ink-soft); max-width: 600px; margin: 0 auto 30px; }
-  .btn { display: inline-block; padding: 15px 30px; border: 1px solid var(--ink); background: var(--ink); color: var(--cream); text-decoration: none; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; transition: background .2s, color .2s; }
+  /* Hero: copy on off-white beside a full-height lifestyle photo (stacks into a full-bleed photo on phones). */
+  .hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 104px); min-height: calc(100svh - 104px); background: var(--paper); }
+  .hero-text { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 64px 48px; }
+  .hero-text .inner { max-width: 560px; }
+  .hero-photo { position: relative; overflow: hidden; background: #EFE7DA; }
+  .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5.6vw, 88px); line-height: .98; letter-spacing: -.02em; margin: 22px auto 22px; max-width: 12ch; }
+  .hero p { font-family: var(--serif); font-size: clamp(20px, 1.9vw, 24px); line-height: 1.35; color: var(--ink-soft); max-width: 480px; margin: 0 auto 30px; }
+  .btn { display: inline-block; padding: 15px 30px; border: 1px solid var(--ink); background: var(--ink); color: #fff; text-decoration: none; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; transition: background .2s, color .2s; }
   .btn:hover { background: transparent; color: var(--ink); }
   .btn.ghost { background: transparent; color: var(--ink); margin-left: 10px; }
-  .btn.ghost:hover { background: var(--ink); color: var(--cream); }
+  .btn.ghost:hover { background: var(--ink); color: #fff; }
 
   /* Tricolore rule */
   .flagrule { display: flex; width: 72px; height: 3px; margin: 0 auto; }
@@ -402,7 +404,7 @@
   .bag .frame { position: relative; aspect-ratio: 1 / 1; background: var(--cream); overflow: hidden; }
   .bag img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
   .bag:hover img { transform: scale(1.04); }
-  .bag .num { position: absolute; top: 14px; left: 14px; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink); background: rgba(246,243,236,.85); padding: 2px 10px; }
+  .bag .num { position: absolute; top: 14px; left: 14px; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink); background: rgba(251,251,247,.88); padding: 2px 10px; }
   .bag .placeholder { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #A89F8D; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
   .bag .frame.missing img { display: none; }
   .bag .frame.missing .placeholder { display: flex; }
@@ -412,17 +414,16 @@
   .bag .detail { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
   .bag .price { font-family: var(--serif); font-size: 24px; line-height: 1.2; white-space: nowrap; }
   .bag:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .bag .sold-tag { position: absolute; top: 14px; right: 14px; background: var(--accent); color: var(--cream); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; padding: 5px 12px; }
+  .bag .sold-tag { position: absolute; top: 14px; right: 14px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; padding: 5px 12px; }
   .bag.sold img { opacity: .8; }
   .bag.sold .price { text-decoration: line-through; color: var(--ink-soft); }
 
   /* Story */
-  .story { background: var(--ink); color: var(--cream); padding: 110px 0; }
+  .story { background: var(--ink); color: #fff; padding: 110px 0; }
   .story .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; }
   .story h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.02; }
-  .story h2 em { color: #E07B54; }
-  .story p { color: #C9C5BC; font-size: 17px; margin-bottom: 18px; }
-  .story .eyebrow { color: #E07B54; display: block; margin-bottom: 18px; }
+  .story p { color: #CFCFCB; font-size: 17px; margin-bottom: 18px; }
+  .story .eyebrow { color: var(--greige); display: block; margin-bottom: 18px; }
 
   /* Visit */
   .visit { padding: 104px 0; text-align: center; }
@@ -436,18 +437,22 @@
   footer .logo { font-size: 26px; color: var(--ink); }
 
   /* Lightbox */
-  .lightbox { position: fixed; inset: 0; background: rgba(20,23,31,.94); z-index: 50; display: none; align-items: center; justify-content: center; padding: 40px 72px; }
+  .lightbox { position: fixed; inset: 0; background: rgba(10,10,10,.94); z-index: 50; display: none; align-items: center; justify-content: center; padding: 40px 72px; }
   .lightbox.open { display: flex; }
-  .lightbox figure { max-width: 900px; width: 100%; text-align: center; color: var(--cream); }
+  .lightbox figure { max-width: 900px; width: 100%; text-align: center; color: #fff; }
   .lightbox img { max-height: 78vh; margin: 0 auto; object-fit: contain; }
   .lightbox figcaption { margin-top: 18px; font-family: var(--serif); font-size: 26px; }
-  .lightbox figcaption span { display: block; font-family: var(--sans); font-size: 13px; color: #A9A69F; margin-top: 4px; }
-  .lb-btn { position: absolute; background: none; border: 0; color: var(--cream); font-size: 36px; cursor: pointer; padding: 12px; line-height: 1; font-family: var(--serif); }
+  .lightbox figcaption span { display: block; font-family: var(--sans); font-size: 13px; color: var(--greige); margin-top: 4px; }
+  .lb-btn { position: absolute; background: none; border: 0; color: #fff; font-size: 36px; cursor: pointer; padding: 12px; line-height: 1; font-family: var(--serif); }
   .lb-close { top: 16px; right: 20px; }
   .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
   .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
 
   @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-photo { aspect-ratio: 1122 / 1402; max-height: 64vh; max-height: 64svh; width: 100%; }
+    .hero-photo img { object-position: 50% 32%; }
+    .hero-text { padding: 36px 20px 56px; }
     .grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
     .story .wrap { grid-template-columns: 1fr; gap: 32px; }
   }
@@ -455,7 +460,9 @@
     .wrap { padding: 0 16px; }
     nav ul { display: none; }
     .nav-cta { display: inline-block; }
-    .hero { padding-top: 48px; }
+    .hero-text { padding-top: 28px; }
+    .hero h1 { margin: 16px auto 16px; }
+    .topbar .tb-more { display: none; }
     .btn.ghost { margin: 12px 0 0; }
     .grid { gap: 28px 12px; }
     .bag h3, .bag .price { font-size: 19px; }
@@ -473,6 +480,8 @@
 </head>
 <body>
 
+<div class="topbar">Italian-made leather handbags in Bentonville<span class="tb-more"> · Viewings by appointment · 479-485-3374</span></div>
+
 <nav>
   <div class="wrap">
     <a href="#" class="logo">bvento<small>Italian leather · Bentonville</small></a>
@@ -486,13 +495,14 @@
 </nav>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="hero-photo"><img src="images/hero-model.jpg" alt="A woman carrying a cognac suede shoulder tote with leather handles" width="1122" height="1402" fetchpriority="high"></div>
+  <div class="hero-text"><div class="inner">
     <div class="flagrule"><span></span><span></span><span></span></div>
     <h1>Italian leather in Bentonville.</h1>
     <p>bvento is Bentonville's home for genuine Italian-made leather handbags — a small, hand-picked selection you can see, touch, and carry today.</p>
     <a href="#collection" class="btn">See what's available</a>
     <a href="#visit" class="btn ghost">Visit us</a>
-  </div>
+  </div></div>
 </header>
 
 <section class="collection" id="collection">
