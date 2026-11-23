@@ -379,7 +379,7 @@
   .hero-text { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 64px 48px; }
   .hero-text .inner { max-width: 560px; }
   .hero-photo { position: relative; overflow: hidden; background: #EFE7DA; }
-  .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
   .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5.6vw, 88px); line-height: .98; letter-spacing: -.02em; margin: 22px auto 22px; max-width: 12ch; }
   .hero p { font-family: var(--serif); font-size: clamp(20px, 1.9vw, 24px); line-height: 1.35; color: var(--ink-soft); max-width: 480px; margin: 0 auto 30px; }
   .btn { display: inline-block; padding: 15px 30px; border: 1px solid var(--ink); background: var(--ink); color: #fff; text-decoration: none; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; transition: background .2s, color .2s; }
@@ -450,7 +450,7 @@
 
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; min-height: 0; }
-    .hero-photo { aspect-ratio: 1122 / 1402; max-height: 64vh; max-height: 64svh; width: 100%; }
+    .hero-photo { aspect-ratio: 1086 / 1448; max-height: 64vh; max-height: 64svh; width: 100%; }
     .hero-photo img { object-position: 50% 32%; }
     .hero-text { padding: 36px 20px 56px; }
     .grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
@@ -495,7 +495,7 @@
 </nav>
 
 <header class="hero">
-  <div class="hero-photo"><img src="images/hero-model.jpg" alt="A woman carrying a cognac suede shoulder tote with leather handles" width="1122" height="1402" fetchpriority="high"></div>
+  <div class="hero-photo"><img src="images/hero-model.jpg?v=2" alt="A woman carrying a cognac suede shoulder tote" width="1086" height="1448" fetchpriority="high"></div>
   <div class="hero-text"><div class="inner">
     <div class="flagrule"><span></span><span></span><span></span></div>
     <h1>Italian leather in Bentonville.</h1>
