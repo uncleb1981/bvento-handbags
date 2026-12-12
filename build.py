@@ -77,7 +77,7 @@ page = put(page, "BAGS", "\n" + "\n".join(card(i, b) for i, b in enumerate(bags)
 page = put(page, "YEAR", str(datetime.date.today().year))
 (ROOT / "index.html").write_text(page)
 
-prices = sorted({b["price"] for b in bags if b.get("price")})
+prices = sorted({b["price"] for b in in_stock if b.get("price")}) or [0]
 lines = [
     "# bvento",
     "",
