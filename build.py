@@ -14,6 +14,8 @@ bags = json.loads((ROOT / "bags.json").read_text())
 pad = lambda n: f"{n:02d}"
 color = lambda b: b["detail"].split(" · ")[-1]
 in_stock = [b for b in bags if not b.get("sold")]
+# Display order: available bags first, sold ones after; each keeps its own number and photo.
+shown = sorted(enumerate(bags), key=lambda ib: bool(ib[1].get("sold")))
 BAG_ICON = '<svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 24v-4a10 10 0 0 1 20 0v4"/><path d="M12 24h40l-4 30H16z"/><path d="M26 34h12"/></svg>'
 
 def card(i, b):
@@ -28,7 +30,7 @@ def card(i, b):
     sold_tag = '\n          <span class="sold-tag">Sold</span>' if sold else ""
     price_html = f'<span class="price">${price}</span>' if price else ""
     alt = f"{name} in {escape(color(b).lower())} — Italian leather handbag"
-    return f"""      <article class="{cls}" tabindex="0" role="button" aria-label="{escape(label)}" data-name="{name}" data-detail="{detail}"{data_price}{data_sold}>
+    return f"""      <article class="{cls}" tabindex="0" role="button" aria-label="{escape(label)}" data-name="{name}" data-detail="{detail}" data-num="{n}"{data_price}{data_sold}>
         <div class="frame">
           <img src="photos/bag-{n}.jpg?v={PHOTO_TAG}" alt="{alt}" loading="lazy">
           <div class="placeholder">{BAG_ICON}Photo coming soon</div>
@@ -46,7 +48,7 @@ ld = {
     "name": "bvento handbags available now",
     "itemListElement": [{
         "@type": "ListItem",
-        "position": i + 1,
+        "position": pos + 1,
         "item": {
             "@type": "Product",
             "name": f'{b["name"]} — {color(b)}',
@@ -62,7 +64,7 @@ ld = {
                 "seller": {"@type": "Organization", "name": "bvento"},
             },
         },
-    } for i, b in enumerate(bags)],
+    } for pos, (i, b) in enumerate(shown)],
 }
 
 def put(text, tag, body):
@@ -73,7 +75,7 @@ def put(text, tag, body):
 page = (ROOT / "index.html").read_text()
 page = put(page, "BAGS-LD", '\n<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, indent=2) + "\n</script>\n")
 page = put(page, "STOCK", f'{len(in_stock)} {"bag" if len(in_stock) == 1 else "bags"} available in Bentonville today.')
-page = put(page, "BAGS", "\n" + "\n".join(card(i, b) for i, b in enumerate(bags)) + "\n      ")
+page = put(page, "BAGS", "\n" + "\n".join(card(i, b) for i, b in shown) + "\n      ")
 page = put(page, "YEAR", str(datetime.date.today().year))
 (ROOT / "index.html").write_text(page)
 
