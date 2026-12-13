@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-PHOTO_TAG = "cream"  # bump when photos change, to refresh browser caches
+PHOTO_TAG = "five"  # bump when photos change, to refresh browser caches
 bags = json.loads((ROOT / "bags.json").read_text())
 pad = lambda n: f"{n:02d}"
 color = lambda b: b["detail"].split(" · ")[-1]
