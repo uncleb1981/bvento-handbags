@@ -260,12 +260,13 @@
   .nav-cta { display: none; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 9px 14px; background: var(--ink); color: #fff; white-space: nowrap; }
 
   /* Hero: copy on off-white beside a full-height lifestyle photo (stacks into a full-bleed photo on phones). */
-  .hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 104px); min-height: calc(100svh - 104px); background: var(--paper); }
-  .hero-text { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 64px 48px; }
+  /* Sized so the top of the bag grid peeks above the fold on the first screen. */
+  .hero { position: relative; display: grid; grid-template-columns: auto 1fr; height: max(440px, calc(100vh - 366px)); height: max(440px, calc(100svh - 366px)); background: var(--paper); }
+  .hero-text { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px 48px; }
   .hero-text .inner { max-width: 560px; }
-  .hero-photo { position: relative; overflow: hidden; background: #EFE7DA; }
+  .hero-photo { position: relative; overflow: hidden; background: #EFE7DA; height: 100%; aspect-ratio: 1086 / 1448; }
   .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
-  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5.6vw, 88px); line-height: .98; letter-spacing: -.02em; margin: 22px auto 22px; max-width: 12ch; }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, min(5.6vw, 10vh), 88px); line-height: .98; letter-spacing: -.02em; margin: 22px auto 22px; max-width: 12ch; }
   .hero p { font-family: var(--serif); font-size: clamp(20px, 1.9vw, 24px); line-height: 1.35; color: var(--ink-soft); max-width: 480px; margin: 0 auto 30px; }
   .btn { display: inline-block; padding: 15px 30px; border: 1px solid var(--ink); background: var(--ink); color: #fff; text-decoration: none; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; transition: background .2s, color .2s; }
   .btn:hover { background: transparent; color: var(--ink); }
@@ -280,8 +281,8 @@
   .flagrule span:nth-child(3) { background: #B5352C; }
 
   /* Collection */
-  section.collection { padding: 96px 0; }
-  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 44px; flex-wrap: wrap; }
+  section.collection { padding: 48px 0 96px; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; flex-wrap: wrap; }
   .section-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5vw, 60px); line-height: 1; }
   .section-head p { color: var(--ink-soft); max-width: 380px; font-size: 15px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
@@ -342,10 +343,10 @@
   .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
 
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; min-height: 0; }
-    .hero-photo { aspect-ratio: 1086 / 1448; max-height: 64vh; max-height: 64svh; width: 100%; }
-    .hero-photo img { object-position: 50% 32%; }
-    .hero-text { padding: 36px 20px 56px; }
+    .hero { grid-template-columns: 1fr; height: auto; }
+    .hero-photo { height: 34vh; height: 34svh; width: 100%; aspect-ratio: auto; }
+    .hero-photo img { object-position: 50% 58%; }
+    .hero-text { padding: 28px 20px 36px; }
     .grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
     .story .wrap { grid-template-columns: 1fr; gap: 32px; }
   }
@@ -353,8 +354,13 @@
     .wrap { padding: 0 16px; }
     nav ul { display: none; }
     .nav-cta { display: inline-block; }
-    .hero-text { padding-top: 28px; }
-    .hero h1 { margin: 16px auto 16px; }
+    .hero-photo { height: 30vh; height: 30svh; }
+    .hero-photo img { object-position: 50% 62%; }
+    .hero-text { padding: 16px 12px 22px; }
+    .hero h1 { font-size: 40px; margin: 12px auto 12px; }
+    .hero p { font-size: 18px; margin-bottom: 18px; }
+    .hero .btn { padding: 12px 12px; font-size: 11px; letter-spacing: .08em; }
+    .hero .btn.ghost { margin: 0 0 0 8px; }
     .topbar .tb-more { display: none; }
     .btn.ghost { margin: 12px 0 0; }
     .grid { gap: 28px 12px; }
@@ -365,6 +371,8 @@
     .bag .num { top: 8px; left: 8px; font-size: 15px; padding: 1px 7px; }
     .bag .sold-tag { top: 8px; right: 8px; font-size: 10px; padding: 3px 8px; }
     section.collection, .story, .visit { padding: 72px 0; }
+    section.collection { padding-top: 24px; }
+    .section-head { margin-bottom: 18px; }
     .lightbox { padding: 24px 16px; }
     footer .sep { display: none; }
     footer .where { display: block; }
