@@ -14,6 +14,13 @@ bags = json.loads((ROOT / "bags.json").read_text())
 pad = lambda n: f"{n:02d}"
 color = lambda b: b["detail"].split(" · ")[-1]
 in_stock = [b for b in bags if not b.get("sold")]
+# Where the available bags can be bought (consignment). Set to None to go back to "by appointment".
+STORE = {
+    "@type": "Store",
+    "name": "Marrs on Main",
+    "address": {"@type": "PostalAddress", "streetAddress": "111 S Main St.", "addressLocality": "Bentonville",
+                "addressRegion": "AR", "postalCode": "72712", "addressCountry": "US"},
+}
 # Display order: available bags first, sold ones after; each keeps its own number and photo.
 shown = sorted(enumerate(bags), key=lambda ib: bool(ib[1].get("sold")))
 BAG_ICON = '<svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 24v-4a10 10 0 0 1 20 0v4"/><path d="M12 24h40l-4 30H16z"/><path d="M26 34h12"/></svg>'
@@ -62,6 +69,7 @@ ld = {
                 "priceCurrency": "USD",
                 "availability": "https://schema.org/SoldOut" if b.get("sold") else "https://schema.org/InStock",
                 "seller": {"@type": "Organization", "name": "bvento"},
+                **({"availableAtOrFrom": STORE} if STORE and not b.get("sold") else {}),
             },
         },
     } for pos, (i, b) in enumerate(shown)],
@@ -74,7 +82,8 @@ def put(text, tag, body):
 
 page = (ROOT / "index.html").read_text()
 page = put(page, "BAGS-LD", '\n<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, indent=2) + "\n</script>\n")
-page = put(page, "STOCK", f'{len(in_stock)} {"bag" if len(in_stock) == 1 else "bags"} available in Bentonville today.')
+count = f'{len(in_stock)} {"bag" if len(in_stock) == 1 else "bags"}'
+page = put(page, "STOCK", f'{count} available at Marrs on Main, 111 S Main St., from December 14.' if STORE else f'{count} available in Bentonville today.')
 page = put(page, "BAGS", "\n" + "\n".join(card(i, b) for i, b in shown) + "\n      ")
 page = put(page, "YEAR", str(datetime.date.today().year))
 (ROOT / "index.html").write_text(page)
@@ -84,12 +93,14 @@ lines = [
     "# bvento",
     "",
     "> bvento is a retailer of Italian-made leather and suede handbags in Bentonville, Arkansas (Northwest Arkansas). "
-    "A small, hand-picked selection, each bag inspected by hand. Viewings by appointment; call or text 479-485-3374.",
+    "A small, hand-picked selection, each bag inspected by hand. Available bags are sold at Marrs on Main, 111 S Main St., downtown Bentonville "
+    "(Mon–Sat 10am–7pm, Sun 12–6pm) from December 14, 2026; questions by call or text to 479-485-3374.",
     "",
     "## Contact",
     "",
     "- Phone (call or text): +1 479-485-3374",
-    "- Location: Bentonville, Arkansas, USA (viewings by appointment; serves Bentonville, Rogers, Springdale, Fayetteville)",
+    "- Where to buy: Marrs on Main, 111 S Main St., Bentonville, AR 72712 (Mon–Sat 10am–7pm, Sun 12–6pm), from December 14, 2026",
+    "- Serves: Bentonville, Rogers, Springdale, Fayetteville and Northwest Arkansas",
     "- Website: https://bvento.com/",
     "",
     f"## Handbags available now ({len(in_stock)} in stock, ${prices[0]}–${prices[-1]})",
