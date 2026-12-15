@@ -18,6 +18,7 @@ in_stock = [b for b in bags if not b.get("sold")]
 STORE = {
     "@type": "Store",
     "name": "Marrs on Main",
+    "url": "https://www.marrsmercantile.com/",
     "address": {"@type": "PostalAddress", "streetAddress": "111 S Main St.", "addressLocality": "Bentonville",
                 "addressRegion": "AR", "postalCode": "72712", "addressCountry": "US"},
 }
