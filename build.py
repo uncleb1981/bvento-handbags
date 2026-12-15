@@ -84,7 +84,7 @@ def put(text, tag, body):
 page = (ROOT / "index.html").read_text()
 page = put(page, "BAGS-LD", '\n<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, indent=2) + "\n</script>\n")
 count = f'{len(in_stock)} {"bag" if len(in_stock) == 1 else "bags"}'
-page = put(page, "STOCK", f'{count} available at Marrs on Main, 111 S Main St., from December 14.' if STORE else f'{count} available in Bentonville today.')
+page = put(page, "STOCK", f'{count} available at Marrs on Main, 111 S Main St.' if STORE else f'{count} available in Bentonville today.')
 page = put(page, "BAGS", "\n" + "\n".join(card(i, b) for i, b in shown) + "\n      ")
 page = put(page, "YEAR", str(datetime.date.today().year))
 (ROOT / "index.html").write_text(page)
@@ -95,12 +95,12 @@ lines = [
     "",
     "> bvento is a retailer of Italian-made leather and suede handbags in Bentonville, Arkansas (Northwest Arkansas). "
     "A small, hand-picked selection, each bag inspected by hand. Available bags are sold at Marrs on Main, 111 S Main St., downtown Bentonville "
-    "(Mon–Sat 10am–7pm, Sun 12–6pm) from December 14, 2026; questions by call or text to 479-485-3374.",
+    "(Mon–Sat 10am–7pm, Sun 12–6pm); questions by call or text to 479-485-3374.",
     "",
     "## Contact",
     "",
     "- Phone (call or text): +1 479-485-3374",
-    "- Where to buy: Marrs on Main, 111 S Main St., Bentonville, AR 72712 (Mon–Sat 10am–7pm, Sun 12–6pm), from December 14, 2026",
+    "- Where to buy: Marrs on Main, 111 S Main St., Bentonville, AR 72712 (Mon–Sat 10am–7pm, Sun 12–6pm)",
     "- Serves: Bentonville, Rogers, Springdale, Fayetteville and Northwest Arkansas",
     "- Website: https://bvento.com/",
     "",
