@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-PHOTO_TAG = "five"  # bump when photos change, to refresh browser caches
+PHOTO_TAG = "six"  # bump when photos change, to refresh browser caches
 bags = json.loads((ROOT / "bags.json").read_text())
 pad = lambda n: f"{n:02d}"
 color = lambda b: b["detail"].split(" · ")[-1]
@@ -103,7 +103,7 @@ lines = [
     "- Serves: Bentonville, Rogers, Springdale, Fayetteville and Northwest Arkansas",
     "- Website: https://bvento.com/",
     "",
-    f"## Handbags available now ({len(in_stock)} in stock, ${prices[0]}–${prices[-1]})",
+    f"## Handbags available now ({len(in_stock)} in stock, " + (f"${prices[0]}" if prices[0] == prices[-1] else f"${prices[0]}–${prices[-1]}") + ")",
     "",
 ]
 lines += [f'- {b["name"]} — {b["detail"]} — ${b["price"]} — made in Italy' for b in in_stock]
